@@ -1,0 +1,1366 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>우리 반 프레드릭 찾기 - 친구 칭찬 학습지</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Malgun Gothic', sans-serif;
+            background: linear-gradient(135deg, #FFF5E1 0%, #FFE4B5 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #FF6B6B 0%, #FFB84D 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 20px rgba(255, 107, 107, 0.3);
+        }
+
+        .header h1 {
+            font-size: 2.2em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.95;
+        }
+
+        .mouse-icon {
+            font-size: 3em;
+            margin-bottom: 10px;
+        }
+
+        .form-section {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #FF6B6B;
+            margin-bottom: 10px;
+        }
+
+        input[type="text"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 15px;
+            border: 3px solid #FFE4B5;
+            border-radius: 10px;
+            font-size: 1.1em;
+            transition: all 0.3s;
+        }
+
+        input[type="text"]:focus,
+        textarea:focus,
+        select:focus {
+            outline: none;
+            border-color: #FF6B6B;
+            box-shadow: 0 0 10px rgba(255, 107, 107, 0.2);
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+            font-family: 'Malgun Gothic', sans-serif;
+        }
+
+        .contribution-types {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .contribution-type {
+            background: #FFF5E1;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            border: 3px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .contribution-type:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .contribution-type.selected {
+            background: #FFB84D;
+            border-color: #FF6B6B;
+            color: white;
+        }
+
+        .contribution-type .icon {
+            font-size: 2em;
+            margin-bottom: 5px;
+        }
+
+        .contribution-type .label {
+            font-size: 0.9em;
+            font-weight: bold;
+        }
+
+        .btn-add {
+            background: linear-gradient(135deg, #FF6B6B 0%, #FFB84D 100%);
+            color: white;
+            border: none;
+            padding: 18px 40px;
+            font-size: 1.3em;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            width: 100%;
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.3);
+            transition: all 0.3s;
+        }
+
+        .btn-add:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 107, 107, 0.4);
+        }
+
+        .btn-add:active {
+            transform: translateY(0);
+        }
+
+        .praise-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .praise-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-left: 5px solid;
+            position: relative;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .praise-card .card-icon {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .praise-card .friend-name {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .praise-card .contribution-badge {
+            display: inline-block;
+            background: #FFE4B5;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: bold;
+            color: #FF6B6B;
+            margin-bottom: 15px;
+        }
+
+        .praise-card .praise-message {
+            font-size: 1.1em;
+            line-height: 1.6;
+            color: #555;
+            margin-bottom: 15px;
+        }
+
+        .praise-card .date {
+            font-size: 0.85em;
+            color: #999;
+            text-align: right;
+            margin-bottom: 15px;
+        }
+
+        .card-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .btn-certificate {
+            flex: 1;
+            background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 25px;
+            font-size: 1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-certificate:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(76, 175, 80, 0.3);
+        }
+
+        .btn-delete {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #ff4757;
+            color: white;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2em;
+            line-height: 1;
+            transition: all 0.3s;
+        }
+
+        .btn-delete:hover {
+            background: #ff3838;
+            transform: scale(1.1);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #999;
+        }
+
+        .empty-state .icon {
+            font-size: 5em;
+            margin-bottom: 20px;
+        }
+
+        .empty-state p {
+            font-size: 1.3em;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .stat-card .number {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #FF6B6B;
+        }
+
+        .stat-card .label {
+            font-size: 1em;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        /* 모달 스타일 */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.7);
+            overflow: auto;
+        }
+
+        .modal-content {
+            background-color: #fefefe;
+            margin: 2% auto;
+            padding: 0;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 1200px;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: modalSlideIn 0.3s ease-out;
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .modal-header {
+            background: linear-gradient(135deg, #FF6B6B 0%, #FFB84D 100%);
+            color: white;
+            padding: 25px 30px;
+            border-radius: 20px 20px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h2 {
+            font-size: 1.8em;
+        }
+
+        .close {
+            color: white;
+            font-size: 35px;
+            font-weight: bold;
+            cursor: pointer;
+            line-height: 1;
+            transition: all 0.3s;
+        }
+
+        .close:hover {
+            transform: scale(1.1);
+        }
+
+        .modal-body {
+            padding: 30px;
+        }
+
+        .template-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .template-option {
+            border: 3px solid #e0e0e0;
+            border-radius: 15px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: white;
+        }
+
+        .template-option:hover {
+            border-color: #FF6B6B;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .template-option.selected {
+            border-color: #FF6B6B;
+            background: #FFF5E1;
+            box-shadow: 0 8px 20px rgba(255, 107, 107, 0.2);
+        }
+
+        .template-preview {
+            width: 100%;
+            height: 200px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3em;
+            background: linear-gradient(135deg, #f5f5f5 0%, #e0e0e0 100%);
+        }
+
+        .template-name {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #333;
+            text-align: center;
+        }
+
+        .template-description {
+            font-size: 0.9em;
+            color: #666;
+            text-align: center;
+            margin-top: 8px;
+        }
+
+        .preview-section {
+            margin-top: 30px;
+            padding-top: 30px;
+            border-top: 2px solid #e0e0e0;
+        }
+
+        .preview-section h3 {
+            font-size: 1.5em;
+            color: #FF6B6B;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        #certificatePreview {
+            max-width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            margin: 0 auto;
+            display: block;
+        }
+
+        .download-section {
+            text-align: center;
+            margin-top: 25px;
+        }
+
+        .btn-download {
+            background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 30px;
+            font-size: 1.2em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(76, 175, 80, 0.3);
+        }
+
+        .btn-download:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(76, 175, 80, 0.4);
+        }
+
+        .btn-print {
+            background: #2196F3;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: 1.1em;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: all 0.3s;
+        }
+
+        .btn-print:hover {
+            background: #1976D2;
+            transform: translateY(-2px);
+        }
+
+        @media print {
+            body {
+                background: white;
+            }
+            .form-section,
+            .stats,
+            .btn-print,
+            .btn-delete,
+            .btn-certificate {
+                display: none;
+            }
+            .praise-card {
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.6em;
+            }
+            .contribution-types {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .praise-cards {
+                grid-template-columns: 1fr;
+            }
+            .template-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        canvas {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="mouse-icon">🐭</div>
+            <h1>우리 반 프레드릭 찾기</h1>
+            <p>친구의 특별한 기여를 발견하고 칭찬해요!</p>
+        </div>
+
+        <div class="stats">
+            <div class="stat-card">
+                <div class="number" id="totalPraises">0</div>
+                <div class="label">총 칭찬 수</div>
+            </div>
+            <div class="stat-card">
+                <div class="number" id="uniqueFriends">0</div>
+                <div class="label">칭찬받은 친구</div>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <h2 style="color: #FF6B6B; margin-bottom: 25px; font-size: 1.5em;">✨ 친구 칭찬하기</h2>
+            
+            <div class="form-group">
+                <label for="friendName">친구 이름</label>
+                <input type="text" id="friendName" placeholder="예: 김민수" />
+            </div>
+
+            <div class="form-group">
+                <label>기여 유형 선택</label>
+                <div class="contribution-types">
+                    <div class="contribution-type" data-type="청소·정리">
+                        <div class="icon">🧹</div>
+                        <div class="label">청소·정리</div>
+                    </div>
+                    <div class="contribution-type" data-type="도움·배려">
+                        <div class="icon">🤝</div>
+                        <div class="label">도움·배려</div>
+                    </div>
+                    <div class="contribution-type" data-type="위로·격려">
+                        <div class="icon">💖</div>
+                        <div class="label">위로·격려</div>
+                    </div>
+                    <div class="contribution-type" data-type="아이디어">
+                        <div class="icon">💡</div>
+                        <div class="label">아이디어</div>
+                    </div>
+                    <div class="contribution-type" data-type="분위기메이커">
+                        <div class="icon">🎉</div>
+                        <div class="label">분위기메이커</div>
+                    </div>
+                    <div class="contribution-type" data-type="리더십">
+                        <div class="icon">⭐</div>
+                        <div class="label">리더십</div>
+                    </div>
+                    <div class="contribution-type" data-type="예술·창작">
+                        <div class="icon">🎨</div>
+                        <div class="label">예술·창작</div>
+                    </div>
+                    <div class="contribution-type" data-type="문제해결">
+                        <div class="icon">🔧</div>
+                        <div class="label">문제해결</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="praiseMessage">구체적으로 칭찬해주세요</label>
+                <textarea id="praiseMessage" placeholder="예: 청소 시간에 항상 구석구석 꼼꼼하게 청소해줘서 우리 교실이 깨끗해요. 고마워요!"></textarea>
+            </div>
+
+            <button class="btn-add" onclick="addPraise()">칭찬 카드 만들기 🎁</button>
+        </div>
+
+        <div id="praiseContainer">
+            <div class="empty-state">
+                <div class="icon">🌟</div>
+                <p>아직 칭찬 카드가 없어요.<br>친구의 특별한 점을 찾아 칭찬해보세요!</p>
+            </div>
+        </div>
+
+        <button class="btn-print" onclick="window.print()" style="display: none;" id="printBtn">
+            🖨️ 칭찬 카드 인쇄하기
+        </button>
+    </div>
+
+    <!-- 상장 제작 모달 -->
+    <div id="certificateModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>🏆 칭찬 상장 만들기</h2>
+                <span class="close" onclick="closeModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <h3 style="color: #FF6B6B; margin-bottom: 20px; font-size: 1.4em;">템플릿을 선택하세요</h3>
+                <div class="template-grid">
+                    <div class="template-option" onclick="selectTemplate('classic')" data-template="classic">
+                        <div class="template-preview" style="background: linear-gradient(135deg, #8B4513 0%, #D2691E 100%); color: white;">
+                            📜
+                        </div>
+                        <div class="template-name">클래식 상장</div>
+                        <div class="template-description">전통적이고 격식있는 스타일</div>
+                    </div>
+                    <div class="template-option" onclick="selectTemplate('cute')" data-template="cute">
+                        <div class="template-preview" style="background: linear-gradient(135deg, #FFB6C1 0%, #FFE4E1 100%);">
+                            🐭
+                        </div>
+                        <div class="template-name">귀여운 프레드릭</div>
+                        <div class="template-description">아기자기하고 친근한 스타일</div>
+                    </div>
+                    <div class="template-option" onclick="selectTemplate('modern')" data-template="modern">
+                        <div class="template-preview" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+                            ✨
+                        </div>
+                        <div class="template-name">모던 미니멀</div>
+                        <div class="template-description">깔끔하고 현대적인 스타일</div>
+                    </div>
+                    <div class="template-option" onclick="selectTemplate('colorful')" data-template="colorful">
+                        <div class="template-preview" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white;">
+                            🌈
+                        </div>
+                        <div class="template-name">컬러풀</div>
+                        <div class="template-description">밝고 화사한 스타일</div>
+                    </div>
+                    <div class="template-option" onclick="selectTemplate('handwritten')" data-template="handwritten">
+                        <div class="template-preview" style="background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);">
+                            ✍️
+                        </div>
+                        <div class="template-name">손글씨 느낌</div>
+                        <div class="template-description">따뜻하고 개인적인 스타일</div>
+                    </div>
+                </div>
+
+                <div class="preview-section" id="previewSection" style="display: none;">
+                    <h3>미리보기</h3>
+                    <img id="certificatePreview" alt="상장 미리보기" />
+                    <div class="download-section">
+                        <button class="btn-download" onclick="downloadCertificate()">
+                            📥 PNG 이미지로 다운로드
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <canvas id="certificateCanvas"></canvas>
+
+    <script>
+        let praises = [];
+        let selectedType = null;
+        let currentPraise = null;
+        let selectedTemplate = null;
+
+        const colors = {
+            '청소·정리': '#4CAF50',
+            '도움·배려': '#2196F3',
+            '위로·격려': '#FF6B9D',
+            '아이디어': '#FFC107',
+            '분위기메이커': '#FF6B6B',
+            '리더십': '#9C27B0',
+            '예술·창작': '#FF5722',
+            '문제해결': '#00BCD4'
+        };
+
+        const icons = {
+            '청소·정리': '🧹',
+            '도움·배려': '🤝',
+            '위로·격려': '💖',
+            '아이디어': '💡',
+            '분위기메이커': '🎉',
+            '리더십': '⭐',
+            '예술·창작': '🎨',
+            '문제해결': '🔧'
+        };
+
+        // 기여 유형 선택
+        document.querySelectorAll('.contribution-type').forEach(type => {
+            type.addEventListener('click', function() {
+                document.querySelectorAll('.contribution-type').forEach(t => t.classList.remove('selected'));
+                this.classList.add('selected');
+                selectedType = this.dataset.type;
+            });
+        });
+
+        // 칭찬 추가
+        function addPraise() {
+            const friendName = document.getElementById('friendName').value.trim();
+            const praiseMessage = document.getElementById('praiseMessage').value.trim();
+
+            if (!friendName) {
+                alert('친구 이름을 입력해주세요!');
+                return;
+            }
+
+            if (!selectedType) {
+                alert('기여 유형을 선택해주세요!');
+                return;
+            }
+
+            if (!praiseMessage) {
+                alert('칭찬 메시지를 작성해주세요!');
+                return;
+            }
+
+            const praise = {
+                id: Date.now(),
+                friendName,
+                type: selectedType,
+                message: praiseMessage,
+                date: new Date().toLocaleDateString('ko-KR')
+            };
+
+            praises.push(praise);
+            displayPraises();
+            clearForm();
+            updateStats();
+        }
+
+        // 칭찬 표시
+        function displayPraises() {
+            const container = document.getElementById('praiseContainer');
+            
+            if (praises.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <div class="icon">🌟</div>
+                        <p>아직 칭찬 카드가 없어요.<br>친구의 특별한 점을 찾아 칭찬해보세요!</p>
+                    </div>
+                `;
+                document.getElementById('printBtn').style.display = 'none';
+                return;
+            }
+
+            document.getElementById('printBtn').style.display = 'block';
+
+            container.innerHTML = `
+                <div class="praise-cards">
+                    ${praises.map(praise => `
+                        <div class="praise-card" style="border-left-color: ${colors[praise.type]}">
+                            <button class="btn-delete" onclick="deletePraise(${praise.id})">×</button>
+                            <div class="card-icon">${icons[praise.type]}</div>
+                            <div class="friend-name">${praise.friendName}</div>
+                            <div class="contribution-badge">${praise.type}</div>
+                            <div class="praise-message">${praise.message}</div>
+                            <div class="date">${praise.date}</div>
+                            <div class="card-actions">
+                                <button class="btn-certificate" onclick="openCertificateModal(${praise.id})">
+                                    🏆 상장 만들기
+                                </button>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        // 칭찬 삭제
+        function deletePraise(id) {
+            if (confirm('이 칭찬 카드를 삭제하시겠습니까?')) {
+                praises = praises.filter(p => p.id !== id);
+                displayPraises();
+                updateStats();
+            }
+        }
+
+        // 통계 업데이트
+        function updateStats() {
+            document.getElementById('totalPraises').textContent = praises.length;
+            const uniqueFriends = new Set(praises.map(p => p.friendName)).size;
+            document.getElementById('uniqueFriends').textContent = uniqueFriends;
+        }
+
+        // 폼 초기화
+        function clearForm() {
+            document.getElementById('friendName').value = '';
+            document.getElementById('praiseMessage').value = '';
+            document.querySelectorAll('.contribution-type').forEach(t => t.classList.remove('selected'));
+            selectedType = null;
+        }
+
+        // 상장 모달 열기
+        function openCertificateModal(praiseId) {
+            currentPraise = praises.find(p => p.id === praiseId);
+            document.getElementById('certificateModal').style.display = 'block';
+            document.getElementById('previewSection').style.display = 'none';
+            selectedTemplate = null;
+            document.querySelectorAll('.template-option').forEach(t => t.classList.remove('selected'));
+        }
+
+        // 모달 닫기
+        function closeModal() {
+            document.getElementById('certificateModal').style.display = 'none';
+        }
+
+        // 템플릿 선택
+        function selectTemplate(templateType) {
+            selectedTemplate = templateType;
+            document.querySelectorAll('.template-option').forEach(t => t.classList.remove('selected'));
+            document.querySelector(`[data-template="${templateType}"]`).classList.add('selected');
+            
+            generateCertificate(templateType);
+            document.getElementById('previewSection').style.display = 'block';
+            document.getElementById('previewSection').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // 상장 생성
+        function generateCertificate(templateType) {
+            const canvas = document.getElementById('certificateCanvas');
+            const ctx = canvas.getContext('2d');
+            
+            // A4 비율 (가로)
+            canvas.width = 1754;
+            canvas.height = 1240;
+
+            // 배경 그리기
+            switch(templateType) {
+                case 'classic':
+                    drawClassicTemplate(ctx, canvas);
+                    break;
+                case 'cute':
+                    drawCuteTemplate(ctx, canvas);
+                    break;
+                case 'modern':
+                    drawModernTemplate(ctx, canvas);
+                    break;
+                case 'colorful':
+                    drawColorfulTemplate(ctx, canvas);
+                    break;
+                case 'handwritten':
+                    drawHandwrittenTemplate(ctx, canvas);
+                    break;
+            }
+
+            // 미리보기 업데이트
+            const preview = document.getElementById('certificatePreview');
+            preview.src = canvas.toDataURL('image/png');
+        }
+
+        // 클래식 템플릿
+        function drawClassicTemplate(ctx, canvas) {
+            const w = canvas.width;
+            const h = canvas.height;
+            
+            // 배경 - 베이지색
+            ctx.fillStyle = '#F5F5DC';
+            ctx.fillRect(0, 0, w, h);
+            
+            // 이중 테두리
+            ctx.strokeStyle = '#8B4513';
+            ctx.lineWidth = 20;
+            ctx.strokeRect(40, 40, w-80, h-80);
+            
+            ctx.strokeStyle = '#D2691E';
+            ctx.lineWidth = 8;
+            ctx.strokeRect(80, 80, w-160, h-160);
+
+            // 장식 코너
+            drawCornerDecoration(ctx, 120, 120, 60);
+            drawCornerDecoration(ctx, w-120, 120, 60);
+            drawCornerDecoration(ctx, 120, h-120, 60);
+            drawCornerDecoration(ctx, w-120, h-120, 60);
+            
+            // 타이틀
+            ctx.font = 'bold 80px "Malgun Gothic"';
+            ctx.fillStyle = '#8B4513';
+            ctx.textAlign = 'center';
+            ctx.fillText('칭찬 상장', w/2, 220);
+            
+            // 구분선
+            ctx.beginPath();
+            ctx.moveTo(w/2 - 200, 260);
+            ctx.lineTo(w/2 + 200, 260);
+            ctx.strokeStyle = '#D2691E';
+            ctx.lineWidth = 3;
+            ctx.stroke();
+            
+            // 이름
+            ctx.font = 'bold 70px "Malgun Gothic"';
+            ctx.fillStyle = '#333';
+            ctx.fillText(currentPraise.friendName + ' 님께', w/2, 380);
+            
+            // 기여 유형 아이콘
+            ctx.font = '100px Arial';
+            ctx.fillText(icons[currentPraise.type], w/2, 510);
+            
+            // 기여 유형
+            ctx.font = 'bold 50px "Malgun Gothic"';
+            ctx.fillStyle = colors[currentPraise.type];
+            ctx.fillText(currentPraise.type + ' 부문', w/2, 600);
+            
+            // 메시지
+            ctx.font = '35px "Malgun Gothic"';
+            ctx.fillStyle = '#444';
+            const maxWidth = w - 300;
+            wrapText(ctx, currentPraise.message, w/2, 700, maxWidth, 50);
+            
+            // 날짜
+            ctx.font = 'bold 40px "Malgun Gothic"';
+            ctx.fillStyle = '#666';
+            ctx.fillText(currentPraise.date, w/2, h-180);
+            
+            // 도장
+            drawStamp(ctx, w/2, h-80);
+        }
+
+        // 귀여운 프레드릭 템플릿
+        function drawCuteTemplate(ctx, canvas) {
+            const w = canvas.width;
+            const h = canvas.height;
+            
+            // 배경 - 파스텔 핑크
+            const gradient = ctx.createLinearGradient(0, 0, w, h);
+            gradient.addColorStop(0, '#FFE4E1');
+            gradient.addColorStop(1, '#FFF0F5');
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, w, h);
+            
+            // 물결 무늬 테두리
+            ctx.strokeStyle = '#FFB6C1';
+            ctx.lineWidth = 15;
+            drawWavyBorder(ctx, 60, 60, w-120, h-120);
+            
+            // 쥐 일러스트 (큰 이모지)
+            ctx.font = '150px Arial';
+            ctx.textAlign = 'center';
+            ctx.fillText('🐭', w/2, 220);
+            
+            // 타이틀
+            ctx.font = 'bold 70px "Malgun Gothic"';
+            ctx.fillStyle = '#FF6B9D';
+            ctx.fillText('우리 반 프레드릭 상', w/2, 340);
+            
+            // 하트 장식
+            ctx.font = '50px Arial';
+            ctx.fillText('💖  💖  💖', w/2, 410);
+            
+            // 이름
+            ctx.font = 'bold 65px "Malgun Gothic"';
+            ctx.fillStyle = '#FF1493';
+            ctx.fillText(currentPraise.friendName + ' 친구', w/2, 530);
+            
+            // 기여 아이콘
+            ctx.font = '90px Arial';
+            ctx.fillText(icons[currentPraise.type], w/2, 650);
+            
+            // 기여 유형
+            ctx.font = 'bold 45px "Malgun Gothic"';
+            ctx.fillStyle = colors[currentPraise.type];
+            ctx.fillText(currentPraise.type + '로', w/2, 730);
+            
+            // 칭찬 메시지
+            ctx.font = '32px "Malgun Gothic"';
+            ctx.fillStyle = '#555';
+            wrapText(ctx, currentPraise.message, w/2, 820, w-300, 45);
+            
+            // 별 장식
+            ctx.font = '40px Arial';
+            ctx.fillText('⭐ 🌟 ⭐', w/2, h-140);
+            
+            // 날짜
+            ctx.font = 'bold 35px "Malgun Gothic"';
+            ctx.fillStyle = '#999';
+            ctx.fillText(currentPraise.date, w/2, h-70);
+        }
+
+        // 모던 미니멀 템플릿
+        function drawModernTemplate(ctx, canvas) {
+            const w = canvas.width;
+            const h = canvas.height;
+            
+            // 배경 - 화이트
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fillRect(0, 0, w, h);
+            
+            // 상단 그라데이션 바
+            const topGradient = ctx.createLinearGradient(0, 0, w, 0);
+            topGradient.addColorStop(0, '#667eea');
+            topGradient.addColorStop(1, '#764ba2');
+            ctx.fillStyle = topGradient;
+            ctx.fillRect(0, 0, w, 200);
+            
+            // 하단 라인
+            ctx.fillRect(0, h-30, w, 30);
+            
+            // 심플한 테두리
+            ctx.strokeStyle = '#E0E0E0';
+            ctx.lineWidth = 3;
+            ctx.strokeRect(100, 250, w-200, h-330);
+            
+            // 타이틀
+            ctx.font = 'bold 65px "Malgun Gothic"';
+            ctx.fillStyle = '#FFFFFF';
+            ctx.textAlign = 'center';
+            ctx.fillText('CERTIFICATE', w/2, 130);
+            
+            // 이름 (큰 텍스트)
+            ctx.font = 'bold 80px "Malgun Gothic"';
+            ctx.fillStyle = '#333';
+            ctx.fillText(currentPraise.friendName, w/2, 420);
+            
+            // 구분선
+            ctx.beginPath();
+            ctx.moveTo(w/2 - 250, 450);
+            ctx.lineTo(w/2 + 250, 450);
+            ctx.strokeStyle = '#667eea';
+            ctx.lineWidth = 4;
+            ctx.stroke();
+            
+            // 아이콘
+            ctx.font = '80px Arial';
+            ctx.fillText(icons[currentPraise.type], w/2, 560);
+            
+            // 기여 유형
+            ctx.font = 'bold 45px "Malgun Gothic"';
+            ctx.fillStyle = colors[currentPraise.type];
+            ctx.fillText(currentPraise.type, w/2, 640);
+            
+            // 메시지
+            ctx.font = '30px "Malgun Gothic"';
+            ctx.fillStyle = '#666';
+            wrapText(ctx, currentPraise.message, w/2, 730, w-400, 45);
+            
+            // 날짜
+            ctx.font = '32px "Malgun Gothic"';
+            ctx.fillStyle = '#999';
+            ctx.fillText(currentPraise.date, w/2, h-100);
+        }
+
+        // 컬러풀 템플릿
+        function drawColorfulTemplate(ctx, canvas) {
+            const w = canvas.width;
+            const h = canvas.height;
+            
+            // 그라데이션 배경
+            const bgGradient = ctx.createLinearGradient(0, 0, w, h);
+            bgGradient.addColorStop(0, '#f093fb');
+            bgGradient.addColorStop(0.5, '#f5576c');
+            bgGradient.addColorStop(1, '#feca57');
+            ctx.fillStyle = bgGradient;
+            ctx.fillRect(0, 0, w, h);
+            
+            // 흰색 중앙 영역
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.95)';
+            roundRect(ctx, 100, 100, w-200, h-200, 30);
+            ctx.fill();
+            
+            // 무지개 테두리
+            const borderGradient = ctx.createLinearGradient(100, 100, w-100, h-100);
+            borderGradient.addColorStop(0, '#FF6B6B');
+            borderGradient.addColorStop(0.25, '#4ECDC4');
+            borderGradient.addColorStop(0.5, '#45B7D1');
+            borderGradient.addColorStop(0.75, '#FFA07A');
+            borderGradient.addColorStop(1, '#FF6B9D');
+            ctx.strokeStyle = borderGradient;
+            ctx.lineWidth = 12;
+            roundRect(ctx, 100, 100, w-200, h-200, 30);
+            ctx.stroke();
+            
+            // 이모지 폭죽
+            ctx.font = '60px Arial';
+            ctx.fillText('🎉', 200, 200);
+            ctx.fillText('🌈', w-200, 200);
+            ctx.fillText('⭐', 200, h-150);
+            ctx.fillText('✨', w-200, h-150);
+            
+            // 타이틀
+            ctx.font = 'bold 75px "Malgun Gothic"';
+            const titleGradient = ctx.createLinearGradient(0, 250, w, 250);
+            titleGradient.addColorStop(0, '#f093fb');
+            titleGradient.addColorStop(1, '#f5576c');
+            ctx.fillStyle = titleGradient;
+            ctx.textAlign = 'center';
+            ctx.fillText('특별한 친구 상장', w/2, 280);
+            
+            // 이름
+            ctx.font = 'bold 70px "Malgun Gothic"';
+            ctx.fillStyle = '#333';
+            ctx.fillText(currentPraise.friendName + ' 님', w/2, 420);
+            
+            // 큰 아이콘
+            ctx.font = '120px Arial';
+            ctx.fillText(icons[currentPraise.type], w/2, 580);
+            
+            // 기여 유형
+            ctx.font = 'bold 50px "Malgun Gothic"';
+            ctx.fillStyle = colors[currentPraise.type];
+            ctx.fillText(currentPraise.type, w/2, 670);
+            
+            // 메시지
+            ctx.font = '33px "Malgun Gothic"';
+            ctx.fillStyle = '#555';
+            wrapText(ctx, currentPraise.message, w/2, 770, w-350, 48);
+            
+            // 날짜
+            ctx.font = 'bold 38px "Malgun Gothic"';
+            ctx.fillStyle = '#888';
+            ctx.fillText(currentPraise.date, w/2, h-160);
+        }
+
+        // 손글씨 느낌 템플릿
+        function drawHandwrittenTemplate(ctx, canvas) {
+            const w = canvas.width;
+            const h = canvas.height;
+            
+            // 배경 - 크림색
+            const gradient = ctx.createLinearGradient(0, 0, w, h);
+            gradient.addColorStop(0, '#ffecd2');
+            gradient.addColorStop(1, '#fcb69f');
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, w, h);
+            
+            // 종이 효과
+            ctx.fillStyle = '#FFFAF0';
+            ctx.shadowColor = 'rgba(0,0,0,0.2)';
+            ctx.shadowBlur = 20;
+            ctx.shadowOffsetX = 10;
+            ctx.shadowOffsetY = 10;
+            roundRect(ctx, 80, 80, w-160, h-160, 20);
+            ctx.fill();
+            ctx.shadowColor = 'transparent';
+            
+            // 낙서 테두리
+            ctx.strokeStyle = '#FF6B6B';
+            ctx.lineWidth = 6;
+            ctx.setLineDash([15, 10]);
+            roundRect(ctx, 120, 120, w-240, h-240, 15);
+            ctx.stroke();
+            ctx.setLineDash([]);
+            
+            // 하트 낙서
+            ctx.font = '50px Arial';
+            ctx.fillText('❤️', 180, 180);
+            ctx.fillText('💕', w-180, 180);
+            ctx.fillText('💝', 180, h-150);
+            ctx.fillText('💖', w-180, h-150);
+            
+            // 타이틀 (손글씨 느낌)
+            ctx.font = 'bold 70px "Malgun Gothic"';
+            ctx.fillStyle = '#FF6B6B';
+            ctx.textAlign = 'center';
+            ctx.fillText('✍️ 칭찬 편지 ✍️', w/2, 250);
+            
+            // 웨이브 라인
+            ctx.beginPath();
+            ctx.moveTo(w/2-200, 280);
+            for(let i = 0; i < 400; i += 20) {
+                ctx.lineTo(w/2-200+i, 280 + Math.sin(i/10)*5);
+            }
+            ctx.strokeStyle = '#FF6B6B';
+            ctx.lineWidth = 3;
+            ctx.stroke();
+            
+            // "To:" 라벨
+            ctx.font = 'bold 45px "Malgun Gothic"';
+            ctx.fillStyle = '#666';
+            ctx.textAlign = 'left';
+            ctx.fillText('To:', 250, 380);
+            
+            // 이름
+            ctx.font = 'bold 65px "Malgun Gothic"';
+            ctx.fillStyle = '#FF6B6B';
+            ctx.textAlign = 'center';
+            ctx.fillText(currentPraise.friendName + ' 친구', w/2, 480);
+            
+            // 아이콘
+            ctx.font = '90px Arial';
+            ctx.fillText(icons[currentPraise.type], w/2, 610);
+            
+            // 기여 유형 (라벨처럼)
+            ctx.font = 'bold 42px "Malgun Gothic"';
+            ctx.fillStyle = '#FFF';
+            ctx.fillRect(w/2-150, 640, 300, 60);
+            ctx.strokeStyle = colors[currentPraise.type];
+            ctx.lineWidth = 4;
+            ctx.strokeRect(w/2-150, 640, 300, 60);
+            ctx.fillStyle = colors[currentPraise.type];
+            ctx.fillText(currentPraise.type, w/2, 682);
+            
+            // 메시지
+            ctx.font = '32px "Malgun Gothic"';
+            ctx.fillStyle = '#444';
+            wrapText(ctx, currentPraise.message, w/2, 790, w-350, 46);
+            
+            // 날짜와 From
+            ctx.font = 'bold 35px "Malgun Gothic"';
+            ctx.fillStyle = '#888';
+            ctx.textAlign = 'right';
+            ctx.fillText('Date: ' + currentPraise.date, w-250, h-120);
+        }
+
+        // 텍스트 줄바꿈 함수
+        function wrapText(ctx, text, x, y, maxWidth, lineHeight) {
+            const words = text.split('');
+            let line = '';
+            let lines = [];
+            
+            for (let n = 0; n < words.length; n++) {
+                const testLine = line + words[n];
+                const metrics = ctx.measureText(testLine);
+                const testWidth = metrics.width;
+                
+                if (testWidth > maxWidth && n > 0) {
+                    lines.push(line);
+                    line = words[n];
+                } else {
+                    line = testLine;
+                }
+            }
+            lines.push(line);
+            
+            // 중앙 정렬을 위한 시작 위치 계산
+            const startY = y - ((lines.length - 1) * lineHeight) / 2;
+            
+            lines.forEach((line, i) => {
+                ctx.fillText(line, x, startY + (i * lineHeight));
+            });
+        }
+
+        // 도장 그리기
+        function drawStamp(ctx, x, y) {
+            ctx.save();
+            ctx.translate(x, y);
+            ctx.rotate(-0.2);
+            
+            // 원형 도장
+            ctx.beginPath();
+            ctx.arc(0, 0, 60, 0, Math.PI * 2);
+            ctx.strokeStyle = '#D32F2F';
+            ctx.lineWidth = 8;
+            ctx.stroke();
+            
+            // 안쪽 원
+            ctx.beginPath();
+            ctx.arc(0, 0, 45, 0, Math.PI * 2);
+            ctx.stroke();
+            
+            // 텍스트
+            ctx.font = 'bold 28px "Malgun Gothic"';
+            ctx.fillStyle = '#D32F2F';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('칭찬', 0, 0);
+            
+            ctx.restore();
+        }
+
+        // 코너 장식
+        function drawCornerDecoration(ctx, x, y, size) {
+            ctx.save();
+            ctx.translate(x, y);
+            ctx.fillStyle = '#D2691E';
+            
+            ctx.beginPath();
+            ctx.moveTo(0, -size/2);
+            ctx.lineTo(-size/2, 0);
+            ctx.lineTo(0, size/2);
+            ctx.lineTo(size/2, 0);
+            ctx.closePath();
+            ctx.fill();
+            
+            ctx.restore();
+        }
+
+        // 물결 테두리
+        function drawWavyBorder(ctx, x, y, width, height) {
+            ctx.beginPath();
+            const amplitude = 15;
+            const frequency = 0.05;
+            
+            // 상단
+            for (let i = 0; i <= width; i += 5) {
+                const offsetY = Math.sin(i * frequency) * amplitude;
+                if (i === 0) {
+                    ctx.moveTo(x + i, y + offsetY);
+                } else {
+                    ctx.lineTo(x + i, y + offsetY);
+                }
+            }
+            
+            // 우측
+            for (let i = 0; i <= height; i += 5) {
+                const offsetX = Math.sin(i * frequency) * amplitude;
+                ctx.lineTo(x + width + offsetX, y + i);
+            }
+            
+            // 하단
+            for (let i = width; i >= 0; i -= 5) {
+                const offsetY = Math.sin(i * frequency) * amplitude;
+                ctx.lineTo(x + i, y + height + offsetY);
+            }
+            
+            // 좌측
+            for (let i = height; i >= 0; i -= 5) {
+                const offsetX = Math.sin(i * frequency) * amplitude;
+                ctx.lineTo(x + offsetX, y + i);
+            }
+            
+            ctx.stroke();
+        }
+
+        // 둥근 사각형
+        function roundRect(ctx, x, y, width, height, radius) {
+            ctx.beginPath();
+            ctx.moveTo(x + radius, y);
+            ctx.lineTo(x + width - radius, y);
+            ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
+            ctx.lineTo(x + width, y + height - radius);
+            ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+            ctx.lineTo(x + radius, y + height);
+            ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
+            ctx.lineTo(x, y + radius);
+            ctx.quadraticCurveTo(x, y, x + radius, y);
+            ctx.closePath();
+        }
+
+        // 상장 다운로드
+        function downloadCertificate() {
+            const canvas = document.getElementById('certificateCanvas');
+            const link = document.createElement('a');
+            link.download = `${currentPraise.friendName}_칭찬상장_${selectedTemplate}.png`;
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+        }
+
+        // 모달 외부 클릭 시 닫기
+        window.onclick = function(event) {
+            const modal = document.getElementById('certificateModal');
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+
+        // 초기화
+        displayPraises();
+        updateStats();
+    </script>
+</body>
+</html>
